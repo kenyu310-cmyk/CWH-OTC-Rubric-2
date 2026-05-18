@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSCE Marking Rubric — Primary Healthcare (OTC/POM)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;background:#c8c8c8;color:#000;}
+.toolbar{background:#fff;padding:8px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #ccc;position:sticky;top:0;z-index:100;}
+.toolbar-title{font-weight:bold;color:#003B6E;font-size:11pt;flex:1;}
+.tbtn{padding:6px 14px;font-family:Arial,sans-serif;font-size:9.5pt;border:1px solid #888;background:#fff;cursor:pointer;border-radius:3px;}
+.tbtn:hover{background:#efefef;}
+.tbtn.primary{background:#003B6E;color:white;border-color:#003B6E;}
+.tbtn.primary:hover{background:#002b52;}
+.page{max-width:780px;background:#fff;margin:16px auto;padding:20px;box-shadow:0 2px 14px rgba(0,0,0,0.22);}
+.header-row{display:flex;border:1.5px solid #000;border-bottom:none;}
+.header-cell{flex:1;padding:4px 7px;font-size:9pt;border-right:1px solid #000;display:flex;align-items:center;gap:3px;white-space:nowrap;}
+.header-cell:last-child{border-right:none;}
+.header-cell input{flex:1;border:none;border-bottom:1px solid #555;font-family:Arial,sans-serif;font-size:9pt;padding:1px 2px;background:transparent;outline:none;min-width:0;}
+.header-cell input:focus{border-bottom-color:#000;background:#fffde7;}
+.rubric-title{border:1.5px solid #000;border-bottom:none;padding:5px 7px;font-size:11pt;font-weight:bold;background:#bfbfbf;}
+.intro-line{border:1.5px solid #000;border-bottom:none;padding:4px 7px;font-size:8.5pt;font-style:italic;background:#f2f2f2;}
+.rubric-table{width:100%;border-collapse:collapse;border:1.5px solid #000;}
+.rubric-table td{border:1px solid #000;vertical-align:top;padding:0;}
+.crit-cell{width:75%;padding:0;vertical-align:top;}
+.crit-text{padding:5px 7px 3px 7px;font-size:9pt;line-height:1.45;}
+.crit-comment{width:100%;border:none;border-top:1px dashed #bbb;font-family:Arial,sans-serif;font-size:8pt;padding:3px 7px;resize:none;background:#fafafa;outline:none;color:#222;min-height:22px;line-height:1.3;display:block;}
+.crit-comment:focus{background:#fffde7;}
+.crit-comment::placeholder{color:#bbb;font-style:italic;}
+.mark-cell{width:25%;background:#e8e8e8;padding:5px 6px;vertical-align:middle;text-align:center;}
+.mark-btns{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;}
+.mbtn{width:28px;height:24px;border:1px solid #999;background:#fff;font-size:11px;font-weight:bold;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:0;font-family:Arial,sans-serif;flex-shrink:0;}
+.mbtn:hover{background:#e0e0e0;border-color:#444;}
+.mbtn.tick.active{background:#c8f0d0;border-color:#2a7a3b;color:#1a5c2a;}
+.mbtn.cross.active{background:#ffd6d6;border-color:#a82020;color:#7a1515;}
+.mbtn.na.active{background:#fff3cc;border-color:#a07a00;color:#7a5a00;}
+.mbtn.na{font-size:7.5pt;letter-spacing:-0.5px;width:30px;}
+.row-tick .crit-cell{background:#edfbf1;} .row-tick .mark-cell{background:#d4f5df;}
+.row-cross .crit-cell{background:#fff3f3;} .row-cross .mark-cell{background:#fde8e8;}
+.row-na .crit-cell{background:#fffbee;} .row-na .mark-cell{background:#fff7d6;}
+.section-divider td{background:#d0d0d0;font-size:8pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;padding:3px 7px;border-top:2px solid #000;border-bottom:1px solid #000;color:#333;}
+.standards-header{border:1.5px solid #000;border-top:none;padding:4px 7px;font-size:9pt;font-weight:bold;background:#d9d9d9;}
+.standards-table{width:100%;border-collapse:collapse;border:1.5px solid #000;border-top:none;}
+.standards-table td{border:1px solid #000;padding:4px 7px;font-size:9pt;vertical-align:top;}
+.std-label-cell{width:75%;background:#fff;padding:5px 7px 3px 7px;}
+.std-mark-cell{width:25%;background:#e8e8e8;text-align:center;vertical-align:middle;}
+.rating-footer{display:flex;border:1.5px solid #000;border-top:none;}
+.rating-col{flex:1;border-right:1px solid #000;text-align:center;cursor:pointer;background:#e8e8e8;padding:5px 4px;font-size:8pt;line-height:1.3;user-select:none;}
+.rating-col:last-child{border-right:none;}
+.rating-col:hover{filter:brightness(0.94);}
+.rating-col.sel-1{background:#ffd6d6;} .rating-col.sel-2{background:#ffe8cc;} .rating-col.sel-3{background:#fff9cc;} .rating-col.sel-4{background:#d4f5df;} .rating-col.sel-5{background:#c8e8f8;}
+.time-comments-row{display:flex;border:1.5px solid #000;border-top:none;min-height:50px;}
+.time-cell{width:22%;border-right:1px solid #000;padding:5px 7px;background:#f7f7f7;display:flex;flex-direction:column;}
+.comments-cell{flex:1;padding:5px 7px;background:#f7f7f7;display:flex;flex-direction:column;}
+.tc-label{font-size:8.5pt;font-weight:bold;margin-bottom:3px;}
+.tc-textarea{flex:1;border:none;border-top:1px dashed #ccc;font-family:Arial,sans-serif;font-size:8.5pt;resize:none;background:transparent;outline:none;color:#222;min-height:30px;padding:3px 2px;margin-top:3px;}
+.tc-textarea:focus{background:#fffde7;}
+.tc-textarea::placeholder{color:#bbb;font-style:italic;}
+@media print{
+  .toolbar{display:none!important;}
+  body{background:white;}
+  .page{margin:0;box-shadow:none;padding:10mm;}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="toolbar-title">CWH NZ — Primary Healthcare (OTC/POM)</span>
+  <button class="tbtn" id="resetBtn">↺ Reset Form</button>
+  <button class="tbtn primary" id="printBtn">⎙ Print / Save PDF</button>
+</div>
+<div class="page">
+  <div class="header-row">
+    <div class="header-cell" style="flex:2;">Candidate name:&nbsp;<input type="text" id="h-name"></div>
+    <div class="header-cell" style="border-right:none;">Roleplay Case Number:&nbsp;<input type="text" id="h-case"></div>
+  </div>
+  <div class="header-row" style="border-top:none;">
+    <div class="header-cell">Date:&nbsp;<input type="date" id="h-date"></div>
+    <div class="header-cell" style="border-right:none;">Assessor:&nbsp;<input type="text" id="h-assessor"></div>
+  </div>
+  <div class="rubric-title">Primary Healthcare (OTC/POM)</div>
+  <div class="intro-line">Candidate applies patient-centred care &amp; completes relevant actions below. &nbsp;* Where any of the below are not applicable, mark N/A *</div>
+  <table class="rubric-table"><colgroup><col style="width:75%"><col style="width:25%"></colgroup><tbody id="mainBody"></tbody></table>
+  <div class="standards-header">Meeting expected standards for the below:</div>
+  <table class="standards-table"><colgroup><col style="width:75%"><col style="width:25%"></colgroup><tbody id="stdBody"></tbody></table>
+  <div class="rating-footer" id="ratingFooter">
+    <div class="rating-col" data-level="1">Poor skills</div>
+    <div class="rating-col" data-level="2">Limited skills</div>
+    <div class="rating-col" data-level="3">At expected standard</div>
+    <div class="rating-col" data-level="4">Above expected standard</div>
+    <div class="rating-col" data-level="5">Well above expected standard</div>
+  </div>
+  <div class="time-comments-row">
+    <div class="time-cell"><div class="tc-label">Time Management</div><textarea class="tc-textarea" placeholder="Comments..."></textarea></div>
+    <div class="comments-cell"><div class="tc-label">Comments:</div><textarea class="tc-textarea" placeholder="Assessor comments..."></textarea></div>
+  </div>
+</div>
+<script>
+const criteria=[
+  {text:'<strong>Greets the patient professionally</strong> &amp; offers the patient a private consultation if appropriate'},
+  {text:'<strong>Who is the patient?</strong> Establishes age, weight, gender, preg/BF, comorbidities etc'},
+  {text:'<strong>What are the signs and symptoms?</strong> Investigates &amp; attempts to identify root cause: Location, frequency, nature &amp; intensity, onset time, associated symptoms, aggravating factors &amp; relieving factors.'},
+  {text:'<strong>How long has the patient experienced the above?</strong>'},
+  {text:'<strong>Actions/medicines taken so far?</strong> Was this an appropriate option? How did they use the medicine/product? If issue persists why is this?'},
+  {text:'<strong>Medications/Supplements?</strong> Indication, dose, frequency, time of day &amp; technique etc. Any changes to regular regimen? or dose, new or existing? Is a medicine history available for us to view?'},
+  {text:'<strong>Medical conditions/Health issues?</strong> How is the overall management of the condition going? Experiencing any side effects/tolerating their medicines ok?'},
+  {text:'<strong>Allergies</strong> to any products / medication'},
+  {text:'<strong>Pregnant or Breastfeeding</strong> — Which trimester and assess risk'},
+  {text:'<strong>Identification of red flags</strong> and need for referral if needed'},
+  {divider:'▸ &nbsp;Clinical Reasoning &amp; Diagnosis'},
+  {text:'Performs a <strong>differential diagnosis</strong> &amp; explanation of the final diagnosis using patient-friendly language &amp; appropriate communication'},
+  {text:'<strong>If denying the request for the supply</strong> of a particular product/service, a clear explanation as to why this is the case is provided and referenced'},
+  {text:'<strong>Recommendation of appropriate product(s) and/or non-pharmacological advice</strong> and provide reasoning for recommendation. Consider possible Interactions, cautions, contraindications, tolerability &amp; side effects, Preg/BF etc'},
+  {text:'Explanation of the <strong>features and benefits</strong> of the recommended product(s)'},
+  {text:'<strong>Instructions on how to use</strong> the selected product(s), timeframe for onset of action and common/expected side effects.'},
+  {text:'Appropriate <strong>non-pharmacological / self-care</strong> advice &amp; education provided'},
+  {text:'Fulfils all <strong>legal documentation</strong> required for supply of medicine'},
+  {text:'Necessary <strong>clinical checks</strong> completed using approved resources where applicable.'},
+  {text:'Finishes the consultation professionally with advice for <strong>further referral</strong> to other healthcare professionals where necessary'},
+];
+const standards=[
+  '1) &nbsp;Verbal &amp; Non-verbal expression',
+  "2) &nbsp;Response to patient's feeling and needs",
+  '3) &nbsp;Degree of focus and logic',
+  '4) &nbsp;Practices in a legal, ethical &amp; professional manner delivering accurate information and never puts the patient in harm.',
+];
+const marks={};
+let rating=null;
+function makeMarkBtns(rowId){
+  const wrap=document.createElement('div');wrap.className='mark-btns';
+  ['tick','cross','na'].forEach(type=>{
+    const b=document.createElement('button');b.className='mbtn '+type;
+    b.innerHTML=type==='tick'?'✓':type==='cross'?'✗':'N/A';
+    b.addEventListener('click',()=>{marks[rowId]=marks[rowId]===type?null:type;updateRow(rowId);});
+    wrap.appendChild(b);
+  });return wrap;
+}
+function makeCommentTA(rowId){
+  const ta=document.createElement('textarea');ta.className='crit-comment';ta.rows=1;ta.placeholder='Comment...';ta.id='ta-'+rowId;return ta;
+}
+function updateRow(rowId){
+  const tr=document.getElementById('row-'+rowId);if(!tr)return;
+  tr.className=marks[rowId]?'row-'+marks[rowId]:'';
+  tr.querySelectorAll('.mbtn').forEach(b=>{b.classList.remove('active');if(marks[rowId]&&b.classList.contains(marks[rowId]))b.classList.add('active');});
+}
+const mainBody=document.getElementById('mainBody');
+criteria.forEach((c,i)=>{
+  const tr=document.createElement('tr');
+  if(c.divider!==undefined){
+    tr.className='section-divider';const td=document.createElement('td');td.colSpan=2;td.innerHTML=c.divider;tr.appendChild(td);
+  } else {
+    const rowId='c'+i;tr.id='row-'+rowId;marks[rowId]=null;
+    const critTd=document.createElement('td');critTd.className='crit-cell';
+    const div=document.createElement('div');div.className='crit-text';div.innerHTML=c.text;
+    critTd.appendChild(div);critTd.appendChild(makeCommentTA(rowId));
+    const markTd=document.createElement('td');markTd.className='mark-cell';markTd.appendChild(makeMarkBtns(rowId));
+    tr.appendChild(critTd);tr.appendChild(markTd);
+  }
+  mainBody.appendChild(tr);
+});
+const stdBody=document.getElementById('stdBody');
+standards.forEach((s,i)=>{
+  const rowId='std'+i;marks[rowId]=null;
+  const tr=document.createElement('tr');tr.id='row-'+rowId;
+  const labelTd=document.createElement('td');labelTd.className='std-label-cell';labelTd.innerHTML=s;
+  labelTd.appendChild(document.createElement('br'));labelTd.appendChild(makeCommentTA(rowId));
+  const markTd=document.createElement('td');markTd.className='std-mark-cell';markTd.appendChild(makeMarkBtns(rowId));
+  tr.appendChild(labelTd);tr.appendChild(markTd);stdBody.appendChild(tr);
+});
+document.querySelectorAll('.rating-col').forEach(col=>{
+  col.addEventListener('click',()=>{
+    const level=col.getAttribute('data-level');
+    rating=rating===level?null:level;
+    document.querySelectorAll('.rating-col').forEach(c=>{c.className='rating-col'+(rating&&c.getAttribute('data-level')===rating?' sel-'+rating:'');});
+  });
+});
+document.getElementById('h-date').value=new Date().toISOString().split('T')[0];
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all marks and comments?'))return;
+  Object.keys(marks).forEach(k=>marks[k]=null);rating=null;
+  document.querySelectorAll('[id^="row-"]').forEach(tr=>tr.className='');
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.crit-comment,.tc-textarea').forEach(ta=>ta.value='');
+  document.querySelectorAll('.rating-col').forEach(c=>c.className='rating-col');
+  document.getElementById('h-name').value='';document.getElementById('h-case').value='';
+  document.getElementById('h-assessor').value='';document.getElementById('h-date').value=new Date().toISOString().split('T')[0];
+});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
